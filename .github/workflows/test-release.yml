@@ -31,6 +31,17 @@ jobs:
           go-version-file: 'go.mod'
           cache: true
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: 'web/package.json'
+
+      - name: Build web assets
+        run: |
+          cd web
+          npm install
+          npm run build
+
       - name: Download dependencies
         run: go mod download
         env:
